@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traces and Treasures of German-Jewish History in Israel</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- React and Babel for single-file implementation -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .nav-link { 
+            font-size: 0.75rem; 
+            font-weight: 900; 
+            text-transform: uppercase; 
+            letter-spacing: 0.1em; 
+            color: #64748b; 
+            transition: all 0.2s; 
+            padding-bottom: 4px;
+            cursor: pointer;
+        }
+        .nav-link:hover { color: #0d9488; }
+        .nav-link-active { color: #0d9488; border-bottom: 2px solid #0d9488; }
+
+        .prose h4 { color: #115e59; font-weight: 800; margin-top: 1.5em; margin-bottom: 0.5em; }
+        .prose strong { color: #0f172a; font-weight: 700; }
+        .prose p { margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useMemo, useEffect } = React;
+
+        const archives = [
+            {
+                id: "architects",
+                title: "Architects and Planners",
+                location: "Historical Archives of HUJI / Technion Architecture Dept.",
+                tags: ["Urban Planning", "Architecture", "Modernism"],
+                institution: "Technion / HUJI",
+                content: (
+                    <div className="space-y-6">
+                        <div className="flex flex-col md:flex-row gap-6">
+                            <img 
+                                src="https://rosenzweig.huji.ac.il/sites/default/files/styles/os_files_medium/public/rosenzweig/files/architects_image.png" 
+                                alt="Architectural sketches" 
+                                className="w-full md:w-64 h-auto rounded-lg shadow-md object-cover bg-slate-100"
+                            />
+                            <div className="flex-1 space-y-4 text-slate-700">
+                                <h4 className="font-bold text-teal-800">Hebrew University Collections</h4>
+                                <p>Collections of architects and planners include holdings from various settings. The Historical Archives of the University of Jerusalem hold the collections of German-Jewish planners <strong>Ariel Kahane</strong> (Berlin 1907-Jerusalem 1986) and <strong>Shalom Reichman</strong> (Warms 1935- Jerusalem 1992). Ariel Kahane was a senior state planner during early statehood, who played a key role in shaping the Israeli New Towns programme. Professor Shalom Reichman, a Professor of Geography at the Hebrew University, was a pioneer of Israeli geography and planning.</p>
+                                
+                                <h4 className="font-bold text-teal-800">Technion Department of Architecture</h4>
+                                <p>The archive at the Architecture Department of the Technion holds collections of German-Jewish architects and planners <strong>Paul Engelmann</strong> (Olomouc 1891 - Tel Aviv 1965), <strong>Gedalyau Wilbushevitz</strong> (Grodno 1865 - Palestine 1943) and <strong>Max Lev (Loeb)</strong> (Kassel 1901 - Haifa 1962). Paul Engelmann, arguably Adolf Loos’ closest pupil, was educated in Vienna and close to modernist circles, including Ludwig Wittgenstein and Karl Kraus. His small, yet incredibly rich, archive at the Technion is evidence of his close apprenticeship with Adolf Loos and his attempts to promote Loos’ legacy in Palestine after emigration in 1934. Wilbushevitz received his education at the TU Berlin-Charlottenburg and after emigration planned major public landmarks in the city of Haifa. The drafts, sketches and personal documents of Max Lev (Loeb) document his careers in Darmstadt, Cologne and then in Haifa. Largely, these collection further illuminate the contribution of German-Jewish modernist architects and planners to early nation building efforts in the fields of architecture, town and country planning.</p>
+                            </div>
+                        </div>
+                    </div>
+                )
+            },
+            {
+                id: "bergmann",
+                title: "Samuel (Shmuel) Hugo Bergmann",
+                location: "Historical Archives of the Hebrew University",
+                institution: "HUJI",
+                arrangedBy: "Shaul Marmari",
+                findingAid: "https://openscholar.huji.ac.il/sites/default/files/rosenzweig/files/finding_aid.pdf",
+                tags: ["Philosophy", "University History"],
+                content: (
+                    <div className="space-y-4 text-slate-700">
+                        <p>The personnel files (5 folders) of the philosopher Shmuel Hugo Bergmann (Prague 1883 – Jerusalem 1975) contain letters and documents related to Bergmann’s professorship at the Hebrew University of Jerusalem. From 1920-1935, Bergmann served as director of the Jewish National and University Library (now National Library of Israel). He was professor of philosophy at the Hebrew University and its first rector. Bergmann’s research was devoted to Kant, Maimonides, and 20th century philosophy. Furthermore, he was one of the yishuv's leading public intellectuals. The archival materials provide insight into Bergmann’s academic career and his involvement in policy matters of the university.</p>
+                    </div>
+                )
+            },
+            {
+                id: "boleslav",
+                title: "Netti Boleslav",
+                location: "National Library of Israel, Jerusalem",
+                institution: "NLI",
+                arrangedBy: "Dr. Judith Poppe",
+                findingAid: "https://www.nli.org.il/he/archives/NNL_ARCHIVE_AL990038001110205171/NLI",
+                tags: ["Literature", "Poetry", "Diaspora"],
+                content: (
+                    <div className="space-y-4 text-slate-700">
+                        <p>The papers of the poet Netti Boleslav (Jungbunzlau/Mladá Boleslav 1923 – Tel Aviv 1981) consist of letters, diaries, manuscripts and personal documents, which shed light into Boleslav’s writing. The collection includes letters from Boleslav’s parents in Prague (1930s – 1941) and various materials on her lecture-tours in Germany in the 1960s and 1970s as well as several drafts/fragments of an autobiographical novel, which she never completed. The material is particularly significant insofar as it provides important insight into the work of a German-language writer in British Mandate Palestine/Israel.</p>
+                    </div>
+                )
+            },
+            {
+                id: "vinaver",
+                title: "The Chemjo Vinaver Collection",
+                location: "National Library of Israel, Jerusalem",
+                institution: "NLI",
+                arrangedBy: "Dr. Amalia Kedem",
+                findingAid: "https://www.nli.org.il/he/archives/NNL_MUSIC_AL990031493590205171/NLI",
+                tags: ["Music", "Hasidic Research"],
+                content: (
+                    <div className="space-y-4 text-slate-700">
+                        <p>The collection contains musical scores, documents, photos, letters, manuscripts, and news-paper clippings of Chemjo Vinaver (1895–1973), a choir conductor, researcher (esp. Hasidic music), and coordinator of music for choir. Vinaver was married to Mascha Kaléko; he studied and worked in Berlin until his emigration from Nazi-Germany in 1938. The collection documents Vinaver’s work in Germany, the USA, and Israel; in particular, it provides an insight into his composing and into research related to his elaborate Anthology of Jewish Music (1955).</p>
+                    </div>
+                )
+            },
+            {
+                id: "goitein",
+                title: "Shlomo Dov (Fritz) Goitein",
+                location: "National Library of Israel, Jerusalem",
+                institution: "NLI",
+                arrangedBy: "Dr. Hanan Harif, Tom Fogel",
+                findingAid: "https://www.nli.org.il/en/archives/NNL_ARCHIVE_AL990034223640205171/NLI",
+                tags: ["Orientalism", "Medieval History", "Geniza"],
+                content: (
+                    <div className="space-y-4 text-slate-700">
+                        <p>The NLI holds ca. 30 boxes of the papers of Shlomo Dov Goitein (Burgkunstadt 1900 – Princeton 1985), one of the leading Orientalists and Medievalists of the 20th century who received his academic training in Frankfurt. The papers include correspondence, manuscripts, notes, private diaries, travel literature and ethnographic reports. Goitein taught at the Hebrew University of Jerusalem and at the University of Pennsylvania. In 1971, he became a member of the Institute for Advanced Studies in Princeton. Goitein’s scope of scholarship ranged from early Islamic history and theology, Arab-Jewish literature and Medieval Jewish history to the history and culture of Yemenite Jewry. His pioneering research on the ‘Cairo Geniza’ is reflected in the six volumes of Mediterranean Society (1967 and 1983).</p>
+                    </div>
+                )
+            },
+            {
+                id: "habima",
+                title: "The Habima Administrative Archive",
+                location: "Israeli Documentation Center for the Performing Arts, Tel Aviv",
+                institution: "Other",
+                arrangedBy: "Jan Kühne",
+                findingAid: { label: "Inquiry: Performing Arts Center", url: "https://en-arts.tau.ac.il/Researches/archive/isr-cen" },
+                tags: ["Theater", "Cultural History"],
+                content: (
+                    <div className="space-y-4 text-slate-700">
+                        <p>The archive contains the historical records of the Habima Secretariat in Berlin 1928–1933 – mainly letters, legal documents, contracts, and bills in German (bulk), Hebrew, Polish, Yiddish, Russian, English, and French. The Hebrew theatre Habima (est. in Moscow 1918) became the National Theatre of Israel in 1948. Most materials pertain to the legal philanthropic bodies, Habima Friends’ Circle and the Patrons’ Organization. <strong>Inquiries should be directed to The Israeli Center for the Documentation of the Performing Arts.</strong></p>
+                    </div>
+                )
+            },
+            {
+                id: "kloetzel",
+                title: "The Collection of C.Z. Kloetzel and his Family",
+                location: "National Library of Israel, Jerusalem",
+                institution: "NLI",
+                arrangedBy: "Sonja Dickow",
+                findingAid: "https://www.nli.org.il/he/archives/NNL_CAHJP990043420840205171/NLI",
+                tags: ["Journalism", "Zionism"],
+                content: (
+                    <div className="space-y-4 text-slate-700">
+                        <p>The collection – mainly letters, manuscripts, personal documents, published works, books and photographs – covers a time span from 1881 until 2013 and reveals new perspectives on the life and work of C. Z. (Hans) Kloetzel (1891–1951) in Berlin and Jerusalem as well as information about members of his family before and after the rise of National Socialism in Germany.</p>
+                    </div>
+                )
+            },
+            {
+                id: "leobaeck",
+                title: "Leo Baeck Institute Institutional Records",
+                location: "Leo Baeck Institute Jerusalem (LBI)",
+                institution: "LBI",
+                arrangedBy: "Judith Siepmann",
+                findingAid: "https://search.cjh.org/primo-explore/search?vid=beta&lang=en_US&mode=advanced&fromRedirectFilter=true#http:%2F%2Fsearch.cjh.org%2Fprimo_library%2Flibweb%2Faction%2Fsearch.do%3Fmode=Advanced&ct=AdvancedSearch&dscnt=0&dstmp=14311241630",
+                tags: ["Institutional History", "Biography"],
+                content: (
+                    <div className="space-y-4 text-slate-700">
+                        <p>The LBI archives hold three types of collections: autobiographical material of German-Jewish immigrants and their families (main portion of archive); private collections of entrepreneurs and intellectuals; LBI institutional records that document the history of the Institute and the incipient and ongoing collaborative efforts with German institutions and scholars. The institutional records pertain among others to the Council of Jews from Germany and to founding members of the LBI like Shmuel Hugo Bergman, Martin Buber, Gershom Scholem, Ernst Simon and Jacob Katz. Electronic descriptions of more than 100 core-collections are now available online via the CJH New York catalog.</p>
+                    </div>
+                )
+            },
+            {
+                id: "mendelssohn",
+                title: "The Papers of Heinrich Mendelssohn",
+                location: "Archives for the History of Tel Aviv University",
+                institution: "Other",
+                arrangedBy: "Netta Cohen, Ray Schrire, Itamar Manoff",
+                findingAid: "https://openscholar.huji.ac.il/sites/default/files/rosenzweig/files/mendelssohn_finding_aid.pdf",
+                tags: ["Zoology", "Environmental Science"],
+                content: (
+                    <div className="space-y-6 text-slate-700">
+                        <div className="flex flex-col md:flex-row gap-6">
+                            <img 
+                                src="https://rosenzweig.huji.ac.il/sites/default/files/styles/os_files_large/public/rosenzweig/files/_img_1410167864.jpg" 
+                                alt="Heinrich Mendelssohn" 
+                                className="w-full md:w-64 h-auto rounded-lg shadow-md object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                            />
+                            <div className="flex-1 space-y-4">
+                                <p>The papers of Prof. Heinrich Mendelssohn (1910–2002), a renowned zoologist and a pioneer of environmental thought & action in Israel, comprise more than 70 archival boxes of manuscripts, observations on Israel’s changing nature, research materials and notes, correspondence with academic, governmental and non-governmental institutions in Israel and abroad as well as images, films, and objects.</p>
+                            </div>
+                        </div>
+                    </div>
+                )
+            },
+            {
+                id: "loewe",
+                title: "The Papers of Heinrich Loewe",
+                location: "Sha'ar Zion Library, Beit Ariela, Tel Aviv",
+                institution: "Other",
+                arrangedBy: "Dr. Lina Barouch, Judith Siepmann",
+                findingAid: "https://openscholar.huji.ac.il/sites/default/files/rosenzweig/files/_file_1410166371.pdf",
+                tags: ["Libraries", "Folklore", "Zionism"],
+                content: (
+                    <div className="space-y-6 text-slate-700">
+                        <div className="flex flex-col md:flex-row gap-6">
+                            <img 
+                                src="https://rosenzweig.huji.ac.il/sites/default/files/styles/os_files_medium/public/rosenzweig/files/_img_1410167687.jpg" 
+                                alt="Heinrich Loewe" 
+                                className="w-full md:w-64 h-auto rounded-lg shadow-md object-cover grayscale"
+                            />
+                            <div className="flex-1 space-y-4">
+                                <p>50 boxes of letters, manuscripts, notes, rare printed matter, and books of Sha’ar Zion Library’s former director and Zionist writer Heinrich Loewe (1869–1951) document his work as a librarian in Berlin and Tel Aviv. They also reflect his role as journalist, newspaper editor as well as early Zionist networker and scholar of Jewish folklore. Many materials shed light on Loewe’s commitment to the development of libraries in Mandate Palestine.</p>
+                            </div>
+                        </div>
+                    </div>
+                )
+            },
+            {
+                id: "orientalists",
+                title: "Orientalist Collections",
+                location: "The National Library of Israel",
+                institution: "NLI",
+                arrangedBy: "Amit Levy",
+                findingAid: [
+                    { label: "School of Oriental Studies", url: "https://www.nli.org.il/he/archives/NNL_ARCHIVE_AL990032488730205171/NLI" },
+                    { label: "Josef Horovitz", url: "https://www.nli.org.il/he/archives/NNL_ARCHIVE_AL990031584510205171/NLI" },
+                    { label: "Gabriel Baer", url: "https://www.nli.org.il/he/archives/NNL_ARCHIVE_AL990028012640205171/NLI" }
+                ],
+                tags: ["Orientalism", "Knowledge Transfer"],
+                content: (
+                    <div className="space-y-4 text-slate-700">
+                        <p>The German-Jewish Orientalist archives at the National Library of Israel (NLI) allow us to unfold a unique case of knowledge transfer: the transplantation during the 1920s and 1930sof Orientalist ideas, methods and conceptions from Germany to British Mandate Palestine. These archives include the famous Zettel (research notes) of Josef Horovitz (1874 - 1931); correspondence held by his delegate in Jerusalem, Levi Billig (1897–1936); correspondence and research material of David Zvi (Hartwig) Baneth (1893–1973), one of the founding fathers of the School of Oriental Studies established in Jerusalem in 1926; documents from the archive of the Berlin-born Gabriel Baer (1919–1982), a member of the second generation of scholars at the School of Oriental Studies. The materials also shed light on questions of scientific utility and neutrality. One more segment of this archive are documents that belonged to Eugen Mittwoch (1876–1942), a prominent Jewish Orientalist who shaped 20th-century Orientalism in Germany, and who was the head of the NfO (Nachrichtenstelle für den Orient), an office that focused on publishing pro-German propaganda in Muslim countries during World War I.</p>
+                    </div>
+                )
+            },
+            {
+                id: "perles",
+                title: "The Perles Family Collection",
+                location: "Leo Baeck Institute Jerusalem",
+                institution: "LBI",
+                arrangedBy: "Dr. Enrico Lucca",
+                findingAid: "https://search.cjh.org/primo-explore/search?vid=beta&lang=en_US&mode=advanced&fromRedirectFilter=true#http:%2F%2Fsearch.cjh.org%2Fprimo_library%2Flibweb%2Faction%2Fsearch.do%3Fmode=Advanced&ct=AdvancedSearch&dscnt=0&dstmp=14311241630",
+                tags: ["Rabbinics", "Wissenschaft des Judentums"],
+                content: (
+                    <div className="space-y-6 text-slate-700">
+                        <div className="flex flex-col md:flex-row gap-6">
+                            <img 
+                                src="https://rosenzweig.huji.ac.il/sites/default/files/styles/os_files_medium/public/rosenzweig/files/_img_1410168281.jpg" 
+                                alt="Perles Family" 
+                                className="w-full md:w-64 h-auto rounded-lg shadow-md object-cover grayscale"
+                            />
+                            <div className="flex-1 space-y-4">
+                                <p>The collection contains correspondence, manuscripts of scholarly works and sermons, notes and newspaper clippings of Rabbi Joseph Perles (1835–1894) and his son, the Rabbi and scholar Felix Perles (1874–1933). The papers provide an insight into less known facets of the history and networks of the Wissenschaft des Judentums; the materials in Jerusalem complement a corresponding collection at the Leo Baeck Institute New York.</p>
+                            </div>
+                        </div>
+                    </div>
+                )
+            },
+            {
+                id: "plessner",
+                title: "The Papers of Martin Plessner",
+                location: "National Library of Israel, Jerusalem",
+                institution: "NLI",
+                arrangedBy: "Amit Levy",
+                findingAid: "https://www.nli.org.il/he/archives/NNL_ARCHIVE_AL990031601820205171/NLI",
+                tags: ["Islamic Studies", "Philology"],
+                content: (
+                    <div className="space-y-4 text-slate-700">
+                        <p>The papers of the prominent Jewish-German orientalist Martin Plessner (Posen/Poznań 1900 – Jerusalem 1973) consist of manuscripts, research-related records and personal notes as well as correspondence with colleagues in Israel and abroad. Plessner, an important figure in the study of Islam and Arabic in Israel, worked as an assistant of the orientalist Helmut Ritter at the University of Hamburg and as lecturer at the University of Frankfurt until 1933. He joined the Department of Islamic Culture at the Hebrew University of Jerusalem in 1955. The collection is a substantial source for the study of German-Jewish Orientalism in Israel and migration-related knowledge transfer.</p>
+                    </div>
+                )
+            },
+            {
+                id: "stein",
+                title: "The Papers of Nadia Stein",
+                location: "Central Zionist Archives, Jerusalem",
+                institution: "CZA",
+                arrangedBy: "Margarita Fortus",
+                findingAid: "http://www.zionistarchives.org.il/en/Pages/ArchiveItem.aspx?oi=0b001e158014f628&ot=cza_division",
+                tags: ["Zionist Women", "Social Work", "WIZO"],
+                content: (
+                    <div className="space-y-4 text-slate-700">
+                        <p>In 2012, the daugther of Nadia Stein (1891–1961), Zionist and activist in the social sphere, agreed to transfer manuscripts, diaries, family correspondence, and images to the CZA. They complement a collection of professional correspondence, articles, and propaganda material (especially on the Women’s International Zionist Organization), which had been donated to the CZA earlier. The papers of Nadia Stein offer rich material for gender-orientated research on Zionism and Zionist women's activities in the field of social work.</p>
+                    </div>
+                )
+            },
+            {
+                id: "mayer",
+                title: "L.A. Mayer Museum Archive",
+                location: "L.A. Mayer Museum for Islamic Art",
+                institution: "Other",
+                findingAid: "https://drive.google.com/file/d/1QzML0nnd83fsAnXRl5Q1cHEnaK8bny8A/view?usp=share_link",
+                tags: ["Art History", "Islamic Art"],
+                content: (
+                    <div className="space-y-4 text-slate-700">
+                        <p>The Archival Collection of the L.A. Mayer Museum for Islamic Art. The arrangement of his estate was completed as part of the Traces and Treasures project, providing essential foundations for new cultural and scholarly discussions regarding the history of art and Islamic studies in Israel.</p>
+                    </div>
+                )
+            },
+            {
+                id: "steinitz",
+                title: "The Papers of Heinz Steinitz",
+                location: "The National Library of Israel",
+                institution: "NLI",
+                arrangedBy: "Merav Reuveni, Elena Müller",
+                findingAid: "https://www.nli.org.il/he/archives/NNL_ARCHIVE_AL990031587150205171/NLI",
+                tags: ["Marine Biology", "Ecology"],
+                content: (
+                    <div className="space-y-4 text-slate-700">
+                        <p>The expansive collection of papers (24 boxes) of pioneer Israeli zoologist and marine biologist Heinz Steinitz (Breslau 1909 – Jerusalem 1971) provides a unique insight into the founding years of marine research in Israel, promoted by researchers such as Heinz Steinitz and colleague Heinrich Mendelssohn. The collection contains both evidence of Steinitz’s student years in Berlin and then in Jerusalem after his emigration in 1933, as well as vast correspondence with institutions and researchers in Israel and worldwide in the fields of zoology and marine biology, documentation of research trips to remote maritime locations, and ecological projects in Israel pertaining to the Gulf of Eilat and the unique Chula Valley in northern Israel.</p>
+                    </div>
+                )
+            },
+            {
+                id: "wormann",
+                title: "The Papers of Curt Wormann",
+                location: "The National Library of Israel",
+                institution: "NLI",
+                arrangedBy: "Dr. Silja Behre, Lisa Sophie Gebhard, Liad Levy-Mousan, Elena Müller",
+                findingAid: "https://www.nli.org.il/he/archives/NNL_ARCHIVE_AL990028784400205171/NLI",
+                tags: ["Librarianship", "State Formation"],
+                content: (
+                    <div className="space-y-6 text-slate-700">
+                        <div className="flex flex-col md:flex-row gap-6">
+                            <img 
+                                src="https://rosenzweig.huji.ac.il/sites/default/files/styles/os_files_xxlarge/public/rosenzweig/files/hannah_arendt_newyork_and_curt_wormann_jerusalem_22.05.1955_.jpg" 
+                                alt="Letter from Hannah Arendt" 
+                                className="w-full md:w-64 h-auto rounded-lg shadow-md border"
+                            />
+                            <div className="flex-1 space-y-4">
+                                <p>Curt Wormann (Berlin 1900 – Jerusalem 1991) was the head of the Jewish National and University Library in Jerusalem between 1947 and 1968. His vast collection (37 boxes) of correspondence, administrative documents, personal papers and manuscripts sheds crucial light on the history of Israeli state formation and institution building, most notably the Hebrew University of Jerusalem and the National Library. It illuminates critical moments from the declaration of statehood (1948), the following war and transplantation of the academic campus to Givat Ram, up to the return to the original campus site in the immediate years following the 1967 War. The collection also holds papers documenting Wormann’s school years in Germany prior to emigration to Mandate Palestine in 1934 and his release from office as a teacher and librarian under the Nazi Law for The Restauration of Professional Civil Service.</p>
+                            </div>
+                        </div>
+                    </div>
+                )
+            }
+        ];
+
+        const scholarlyPublications = [
+            { author: "Silja Behre", title: "Der Bücherdiplomat: Curt Wormanns Nachlass als Quelle für eine globale Bibliotheksgeschichte", year: "2020", journal: "Jahrbuch des Dubnow-Instituts / Dubnow Institute Year Book Volume XVII/2018", link: "https://www.vr-elibrary.de/doi/10.13109/9783666370809.365" },
+            { author: "Judith Siepmann", title: "Büchergeschichten, Ordnungskonzepte und die Vielschichtigkeit der Erinnerung: Heinrich Loewe und die Sha’ar-Zion-Bibliothek in Tel Aviv", year: "2020", journal: "Jahrbuch des Dubnow-Instituts / Dubnow Institute Year Book Volume XVII/2018", link: "https://www.vr-elibrary.de/doi/10.13109/9783666370809.395" },
+            { author: "Amit Levy", title: "The Archive as Storyteller: Refractions of German-Jewish Oriental Studies Migration in Personal Archives", year: "2020", journal: "Jahrbuch des Dubnow-Instituts / Dubnow Institute Year Book Volume XVII/2018", link: "https://www.vr-elibrary.de/doi/10.13109/9783666370809.425" },
+            { author: "Elena Müller", title: "Zoology in Translation: Archiving Heinz Steinitz’ Life in Science", year: "2020", journal: "Jahrbuch des Dubnow-Instituts / Dubnow Institute Year Book Volume XVII/2018", link: "https://www.vr-elibrary.de/doi/10.13109/9783666370809.447" },
+            { author: "Meirav Reuveny", title: "The Heinz Steinitz Marine Biology Laboratory in Eilat: Science and Politics between Father and Son", year: "2020", journal: "Jahrbuch des Dubnow-Instituts / Dubnow Institute Year Book Volume XVII/2018", link: "https://www.vr-elibrary.de/doi/10.13109/9783666370809.473" },
+            { author: "Shelly Zer-Zion", title: "The Archive of the Habima Secretariat: Margot Klausner and the Making of a National Stage", year: "2020", journal: "Jahrbuch des Dubnow-Instituts / Dubnow Institute Year Book Volume XVII/2018", link: "https://www.vr-elibrary.de/doi/10.13109/9783666370809.497" },
+            { author: "Shira Wilkof", title: "City, Utopia, and Migrant Displacement: The Archive of Urban Planner Ariel Kahane", year: "2020", journal: "Jahrbuch des Dubnow-Instituts / Dubnow Institute Year Book Volume XVII/2018", link: "https://www.vr-elibrary.de/doi/10.13109/9783666370809.335" },
+            { author: "Netta Cohen", title: "Memories of a Zoologist: Reflections on the Role of the Archive in the Production of Knowledge and Memory", year: "2020", journal: "Jahrbuch des Dubnow-Instituts / Dubnow Institute Year Book Volume XVII/2018", link: "https:/www.vr-elibrary.de/doi/10.13109/9783666370809.313" },
+            { author: "Lina Barouch", title: "Introduction to -Schwerpunkt the Return to the Archive: Dispersal, Transmission, and Anticipation in Personal Archives Between Germany and Israel", year: "2020", journal: "Jahrbuch des Dubnow-Instituts / Dubnow Institute Year Book Volume XVII/2018", link: "https://doi.org/10.13109/9783666370809.299" },
+            { author: "Elisabeth Gallas, Anna Holzer-Kawalko, Caroline Jessen, Yfaat Weiss (EDS.)", title: "Contested Heritage- Jewish Cultural Property after 1945", year: "2020", journal: "Leibniz Institute for Jewish History and Culture – Simon Dubnow", link: "https://www.vr-elibrary.de/doi/pdf/10.13109/9783666310836" },
+            { author: "Shira Wilkof", title: "An ‘ordinary modernist’? Empire and nation in Ariel Kahane’s large-scale planning", year: "2019", journal: "Planning Perspectives", link: "https://www.tandfonline.com/doi/full/10.1080/02665433.2019.1614972" },
+            { author: "Hanan Harif", title: "Between a Bridge and a Fortress: Shlomo Dov Goitein and the Role of 'Jewish Arabists' in American Academy", year: "forthcoming", journal: "Jewish Social Studies" },
+            { author: "Hanan Harif", title: "Islam in Zion? Yosef Yo'el Rivlin's Translation of the Qur'an and Its Place Within the New Hebrew Culture", year: "2016", journal: "Naharaim 10:1", link: "https://www.degruyter.com/view/j/naha.2016.10.issue-1/naha-2016-0003/naha-2016-0003.xml?format=INT" },
+            { author: "Hanan Harif", title: "Between Arab revival and Zionism: Josef Horovitz, Shlomo D. Goitein and the politics of Jewish Oriental studies", year: "2016", journal: "Beyond the Myth of Golden Spain, De Gruyter" },
+            { author: "Caroline Jessen", title: "Der Kanon im Archiv. Chancen und Herausforderungen für die Bewahrung und Erforschung von Nachlässen deutsch-jüdischer Autoren und Gelehrter in Israel", year: "2015", journal: "Alt-Neue Schriften. Typographische und buchgestalterische Arbeiten von Moshe Spitzer, Franzisca Baruch und Henri Friedlaender" },
+            { author: "Caroline Jessen", title: "Spuren deutsch-jüdischer Geschichte. Erschließung und Erforschung von Nachlässen und Sammlungen in Israel", year: "2013", journal: "Archivar. Zeitschrift für Archivwesen 66", link: "http://www.archive.nrw.de/archivar/hefte/2013/ausgabe3/ARCHIVAR_03-13_internet.pdf" },
+            { author: "Jan Kühne and Shelly Zer-Zion", title: "The German Archive of the Hebrew Habima: Bureaucracy and Identity", year: "2013", journal: "Naharaim 7:1-2", link: "https://www.degruyter.com/view/j/naha.2013.7.issue-1-2/naha-2013-0010/naha-2013-0010.xml?format=INT" },
+            { author: "Amit Levy", title: "A Man of Contention: Martin Plessner and his Encounters with the Orient", year: "2016", journal: "Naharaim 10:1", link: "https://www.degruyter.com/view/j/naha.2016.10.issue-1/naha-2016-0005/naha-2016-0005.xml?format=INT" },
+            { author: "Yonatan Mendel", title: "German Orientalism, Arabic Grammar, and the Jewish Education System. The origin and effects of Martin Plessner's Theory of Arabic Grammar", year: "2016", journal: "Naharaim 10:1", link: "https://www.degruyter.com/view/j/naha.2016.10.issue-1/naha-2016-0004/naha-2016-0004.xml?format=INT" },
+            { author: "Judith Poppe", title: "Ich dichte in die wüste Zeit. Die deutschsprachige Lyrik Israels als Kleine Zwischenliteratur", year: "under review", journal: "-" },
+            { author: "Sebastian Schirrmeister", title: "Der erste Mamlock. Eine Spurensuche. Das hebräische Bühnenmanuskript von Professor Mamlock im Kontext der verschiedenen Fassungen des Dramas", year: "2014", journal: "Einspruch. Schriftenreihe der Friedrich-Wolf-Gesellschaft, Marburg" },
+            { author: "Judith Siepmann", title: "Ein Mikrokosmos der deutschsprachigen Emigration. Heinrich Loewe und die Sammlung des Beit Ariela", year: "2013", journal: "Naharaim 7:1-2", link: "http://www.degruyter.com/view/j/naha.2013.7.issue-1-2/naha-2013-0009/naha-2013-0009.xml?format=INT" },
+            { author: "Shelly Zer-Zion", title: "Habima. Eine hebräische Bühne der Weimarer Republik", year: "2016", journal: "Paderborn" },
+        ];
+
+        const pressArticles = [
+            { title: "Review of the project by Avner Shapira in Haaretz (2013) [in Hebrew]", link: "http://www.haaretz.co.il/gallery/literature/.premium-1.2051482" },
+            { title: "German or in German? On the Preservation of Literary and Scholarly Collections in Israel, by Prof. Yfaat Weiss (2015)", link: "http://www.iwm.at/transit/transit-online/german-or-in-german-on-the-preservation-of-literary-and-scholarly-collections-in-israel/" },
+            { title: "Das Erbe der Einwanderer, a reportage by Lars-Broder Keil at Die Welt (2016)", link: "http://www.welt.de/print/die_welt/politik/article153217576/Das-Erbe-der-Einwanderer.html" },
+            { title: "Heimat auf dem Balkon: Zur Erschließung deutsch-jüdischer Nachlässe in Israel by Joachim Schlör (2018)", link: "https://rosenzweig.huji.ac.il/sites/default/files/rosenzweig/files/magazin_judische_geschichte_und_kultur_2018_schloer.pdf" },
+            { title: "A Murder in Mandatory Tel Aviv: The Orientalist as an Advocate by Hanan Harif (2019)", link: "https://blog.nli.org.il/en/hoi_goitein/" },
+            { title: "Crossing the Divide: Walter Grab and the East-German Historical Establishment by Yonatan Shiloh-Dayan (2020)", link: "https://blog.nli.org.il/en/walter-grab/" },
+            { title: "“Stranger Things” in Jerusalem: Goethe and Goebbels in the Ticho Family Garden by Dr. Lina Barouch (2020)", link: "https://blog.nli.org.il/en/hoi_stranger-else/" },
+            { title: "Book Diplomacy: Curt Wormann and the International Librarians by Dr. Silja Behre (2020)", link: "https://blog.nli.org.il/en/book-diplomacy/" },
+            { title: "An article about Leo Aryeh Mayer in Haaretz (2021) [in Hebrew]", link: "https://www.haaretz.co.il/literature/.premium-1.9424036" }
+        ];
+
+        const events = [
+            { title: "Traces and Treasures: Preserving and Exploring German-Jewish Collections in Israeli Archives", date: "June 23-24, 2013", location: "Hebrew University, Jerusalem", link: "event/traces-and-treasures-preserving-and-exploring-german-jewish-collections-israeli" },
+            { title: "בארכיון ובשדה: מבט היסטורי על תכנון ירושלים וישראל (Historic View on Planning in Jerusalem and Israel)", date: "March 5, 2017", location: "Yad Izhak Ben-Zvi", link: "http://www.ybz.org.il/?CategoryID=493&ArticleID=6565#.WRbKTOWGPIV", video: true },
+            { title: "Archives Of German-Jewish Scholarship, 1918-2018. Knowledge Transfer and Nation Building in Mandatory", date: "2018", location: "International Conference", link: "https://www.global-archives.de/veranstaltungen/archives-of-german-jewish-scholarship/" },
+        ];
+
+        function App() {
+            const [activeSection, setActiveSection] = useState('home');
+            const [activeArchive, setActiveArchive] = useState(archives[0].id);
+            const [searchQuery, setSearchQuery] = useState('');
+            const [locationFilter, setLocationFilter] = useState('All');
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+            useEffect(() => {
+                lucide.createIcons();
+            }, [activeSection, activeArchive, searchQuery, locationFilter]);
+
+            const filteredArchives = useMemo(() => {
+                return archives.filter(a => {
+                    const matchesSearch = a.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                        a.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
+                    const matchesLocation = locationFilter === 'All' || a.institution === locationFilter;
+                    return matchesSearch && matchesLocation;
+                });
+            }, [searchQuery, locationFilter]);
+
+            const currentArchive = archives.find(a => a.id === activeArchive);
+
+            const handleArchiveSelect = (id) => {
+                setActiveArchive(id);
+                setActiveSection('archives');
+                if (window.innerWidth < 1024) {
+                    document.getElementById('archive-content')?.scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+
+            return (
+                <div className="min-h-screen bg-white text-slate-900 font-sans flex flex-col">
+                    <div className="bg-slate-100 border-b py-2 px-4 flex justify-between items-center text-[10px] sm:text-xs text-slate-500 uppercase tracking-widest font-bold">
+                        <span>The Hebrew University of Jerusalem</span>
+                    </div>
+
+                    <header className="bg-white border-b sticky top-0 z-50 shadow-sm">
+                        <div className="max-w-7xl mx-auto px-4 h-20 md:h-24 flex items-center justify-between">
+                            <div className="flex items-center gap-4 cursor-pointer group" onClick={() => setActiveSection('home')}>
+                                <img 
+                                    src="https://rosenzweig.huji.ac.il/sites/default/files/styles/os_files_xlarge/public/rosenzweig/files/frmc-color_7-logo.jpg" 
+                                    alt="FRMRC Logo" 
+                                    className="h-12 md:h-16 w-auto group-hover:opacity-80 transition-opacity"
+                                />
+                                <div className="hidden sm:block">
+                                    <h1 className="text-lg md:text-xl font-black text-teal-900 leading-tight">Traces and Treasures</h1>
+                                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-tight">German-Jewish History in Israel</p>
+                                </div>
+                            </div>
+                            
+                            <nav className="hidden lg:flex items-center gap-6">
+                                <button onClick={() => setActiveSection('home')} className={`nav-link ${activeSection === 'home' ? 'nav-link-active' : ''}`}>Home</button>
+                                <button onClick={() => setActiveSection('archives')} className={`nav-link ${activeSection === 'archives' ? 'nav-link-active' : ''}`}>Collections Catalog</button>
+                                <button onClick={() => setActiveSection('publications')} className={`nav-link ${activeSection === 'publications' ? 'nav-link-active' : ''}`}>Publications & Press</button>
+                                <button onClick={() => setActiveSection('events')} className={`nav-link ${activeSection === 'events' ? 'nav-link-active' : ''}`}>Events</button>
+                                <button onClick={() => setActiveSection('about')} className={`nav-link ${activeSection === 'about' ? 'nav-link-active' : ''}`}>Team</button>
+                            </nav>
+
+                            <button className="lg:hidden p-2 text-teal-900" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+                                {mobileMenuOpen ? <i data-lucide="x"></i> : <i data-lucide="menu"></i>}
+                            </button>
+                        </div>
+                    </header>
+
+                    {mobileMenuOpen && (
+                        <div className="fixed inset-0 bg-teal-900 text-white z-[60] p-10 pt-24 space-y-8">
+                            <button onClick={() => {setActiveSection('home'); setMobileMenuOpen(false)}} className="block text-3xl font-black">Home</button>
+                            <button onClick={() => {setActiveSection('archives'); setMobileMenuOpen(false)}} className="block text-3xl font-black">Collections Catalog</button>
+                            <button onClick={() => {setActiveSection('publications'); setMobileMenuOpen(false)}} className="block text-3xl font-black">Publications & Press</button>
+                            <button onClick={() => {setActiveSection('events'); setMobileMenuOpen(false)}} className="block text-3xl font-black">Events</button>
+                            <button onClick={() => {setActiveSection('about'); setMobileMenuOpen(false)}} className="block text-3xl font-black">Team</button>
+                        </div>
+                    )}
+
+                    <main className="flex-1 w-full">
+                        {activeSection === 'home' && (
+                            <div>
+                                <section className="bg-slate-900 py-24 px-4 text-center text-white relative overflow-hidden">
+                                    <div className="max-w-4xl mx-auto relative z-10">
+                                        <h2 className="text-5xl md:text-7xl font-black mb-8 leading-tight">
+                                            Preserving the Traces of <span className="text-teal-400">German-Jewish</span> Heritage.
+                                        </h2>
+                                        <p className="text-xl md:text-2xl text-slate-300 font-medium mb-12 leading-relaxed">
+                                            A scholarly initiative to map, archive, and explore the legacy of scholars, writers, and artists in Israel.
+                                        </p>
+                                        <div className="flex flex-col sm:flex-row justify-center gap-4">
+                                            <button 
+                                                onClick={() => setActiveSection('archives')}
+                                                className="px-8 py-4 bg-teal-600 hover:bg-teal-700 text-white rounded-full font-bold text-lg transition-all shadow-lg flex items-center justify-center gap-2"
+                                            >
+                                                Enter Collections <i data-lucide="library" size="20"></i>
+                                            </button>
+                                            <button 
+                                                onClick={() => setActiveSection('about')}
+                                                className="px-8 py-4 bg-transparent border-2 border-white hover:bg-white hover:text-slate-900 text-white rounded-full font-bold text-lg transition-all"
+                                            >
+                                                Learn About the Project
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div className="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none">
+                                        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-teal-500 rounded-full blur-[120px]"></div>
+                                    </div>
+                                </section>
+
+                                <section className="max-w-6xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-16 items-center">
+                                    <div className="space-y-6">
+                                        <h3 className="text-3xl font-black text-slate-900 border-l-8 border-teal-600 pl-6">Project Overview</h3>
+                                        <p className="text-lg text-slate-600 leading-relaxed">
+                                            Personal archives and collections were rescued from Nazi Germany by emigrants, refugees, and Jewish institutions with considerable difficulty during the years 1933-1945 and in the immediate aftermath of the Holocaust. Many of these collections were brought to Mandate Palestine and are now preserved in public archives or private collections in Israel.
+                                        </p>
+                                        <p className="text-lg text-slate-600 leading-relaxed">
+                                            Despite the efforts of Israeli archives, a significant part of the rescued materials has not yet been made available to international research. Few Israeli archives can provide personnel with sufficient language skills to make these mostly German-language holdings accessible.
+                                        </p>
+                                        <p className="text-lg text-slate-600 leading-relaxed font-bold">
+                                            The project "Traces of German-Jewish History" promotes the arrangement and description of archives of scholars, writers, and artists and encourages archive-based research in the fields of Cultural Transfer, the History of Science, the Migration of Knowledge, and the History of Ideas.
+                                        </p>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-4">
+                                        <div className="bg-teal-50 p-8 rounded-3xl space-y-2">
+                                            <span className="text-4xl font-black text-teal-700">18+</span>
+                                            <p className="font-bold text-teal-900">Archival Collections</p>
+                                        </div>
+                                        <div className="bg-slate-100 p-8 rounded-3xl space-y-2">
+                                            <span className="text-4xl font-black text-slate-700">2</span>
+                                            <p className="font-bold text-slate-900">Primary Partner Institutions</p>
+                                        </div>
+                                        <div className="bg-slate-100 p-8 rounded-3xl col-span-2 space-y-2">
+                                            <span className="text-4xl font-black text-teal-600 italic">Interdisciplinary</span>
+                                            <p className="font-bold text-slate-900 uppercase text-xs tracking-widest leading-relaxed">History • Philosophy • Arts • Zoology • Orientalism</p>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        )}
+
+                        {activeSection === 'archives' && (
+                            <div className="max-w-7xl mx-auto px-4 py-8 flex flex-col lg:flex-row gap-12">
+                                <aside className="w-full lg:w-80 shrink-0 space-y-8">
+                                    <div className="sticky top-32 space-y-6">
+                                        <div className="space-y-4">
+                                            <div className="relative">
+                                                <i data-lucide="search" className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size="16"></i>
+                                                <input 
+                                                    type="text" 
+                                                    placeholder="Search archives..."
+                                                    value={searchQuery}
+                                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                                    className="w-full pl-10 pr-4 py-3 bg-slate-50 border rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none transition-all text-sm font-medium"
+                                                />
+                                            </div>
+                                            
+                                            <div className="space-y-2">
+                                                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1">
+                                                    <i data-lucide="filter" size="10"></i> Repository Filter
+                                                </label>
+                                                <select 
+                                                    value={locationFilter}
+                                                    onChange={(e) => setLocationFilter(e.target.value)}
+                                                    className="w-full px-3 py-2 bg-slate-50 border rounded-lg text-sm font-bold text-slate-700 focus:outline-none"
+                                                >
+                                                    <option value="All">All Institutions</option>
+                                                    <option value="NLI">National Library (NLI)</option>
+                                                    <option value="HUJI">Hebrew University</option>
+                                                    <option value="LBI">Leo Baeck Institute</option>
+                                                    <option value="CZA">Central Zionist Archives</option>
+                                                    <option value="Other">Other Archives</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div className="space-y-1 overflow-y-auto max-h-[50vh] pr-2 custom-scrollbar">
+                                            <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">Archives ({filteredArchives.length})</h4>
+                                            {filteredArchives.map(archive => (
+                                                <button
+                                                    key={archive.id}
+                                                    onClick={() => handleArchiveSelect(archive.id)}
+                                                    className={`w-full text-left px-4 py-3 rounded-xl text-sm font-bold transition-all flex items-center justify-between group mb-1 ${
+                                                        activeArchive === archive.id 
+                                                            ? 'bg-teal-900 text-white shadow-lg shadow-teal-100' 
+                                                            : 'text-slate-600 hover:bg-teal-50 hover:text-teal-900'
+                                                    }`}
+                                                >
+                                                    <span className="truncate">{archive.title}</span>
+                                                    <i data-lucide="chevron-right" size="14" className={`${activeArchive === archive.id ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}></i>
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </aside>
+
+                                <div id="archive-content" className="flex-1 min-w-0">
+                                    {currentArchive && (
+                                        <article>
+                                            <div className="mb-10">
+                                                <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight leading-tight">
+                                                    {currentArchive.title}
+                                                </h2>
+                                                <div className="flex flex-wrap gap-2">
+                                                    {currentArchive.tags?.map(tag => (
+                                                        <span key={tag} className="px-3 py-1 bg-teal-100 text-teal-800 text-[10px] font-black rounded-full tracking-widest uppercase">
+                                                            {tag}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            <div className="grid lg:grid-cols-12 gap-10">
+                                                <div className="lg:col-span-8">
+                                                    <div className="prose prose-slate prose-lg max-w-none prose-p:text-slate-700 prose-p:leading-relaxed">
+                                                        {currentArchive.content}
+                                                    </div>
+                                                </div>
+
+                                                <div className="lg:col-span-4 space-y-6">
+                                                    <div className="bg-slate-50 border-2 border-slate-100 rounded-3xl p-8 space-y-6">
+                                                        <h4 className="font-black text-teal-900 uppercase tracking-wider text-xs border-b pb-4">Archival Metadata</h4>
+                                                        
+                                                        <div className="space-y-4">
+                                                            <div className="space-y-1">
+                                                                <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Repository</label>
+                                                                <div className="flex gap-3 text-sm text-slate-800 font-bold leading-tight">
+                                                                    <i data-lucide="map-pin" size="18" className="text-teal-600 shrink-0"></i>
+                                                                    <span>{currentArchive.location}</span>
+                                                                </div>
+                                                            </div>
+
+                                                            {currentArchive.arrangedBy && (
+                                                                <div className="space-y-1">
+                                                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Staff / Cataloguer</label>
+                                                                    <div className="flex gap-3 text-sm text-slate-800 font-bold">
+                                                                        <i data-lucide="users" size="18" className="text-teal-600 shrink-0"></i>
+                                                                        <span>{currentArchive.arrangedBy}</span>
+                                                                    </div>
+                                                                </div>
+                                                            )}
+                                                        </div>
+
+                                                        <div className="pt-2 space-y-2">
+                                                            {Array.isArray(currentArchive.findingAid) ? (
+                                                                currentArchive.findingAid.map((aid, idx) => (
+                                                                    <a 
+                                                                        key={idx}
+                                                                        href={aid.url} 
+                                                                        target="_blank" 
+                                                                        rel="noopener noreferrer"
+                                                                        className="flex items-center justify-center gap-2 w-full py-4 bg-teal-700 hover:bg-teal-900 text-white rounded-2xl font-black text-[11px] uppercase tracking-wider transition-all shadow-lg"
+                                                                    >
+                                                                        <i data-lucide="file-text" size="16"></i>
+                                                                        {aid.label} Catalog
+                                                                    </a>
+                                                                ))
+                                                            ) : typeof currentArchive.findingAid === 'object' ? (
+                                                                <a 
+                                                                    href={currentArchive.findingAid.url} 
+                                                                    target="_blank" 
+                                                                    rel="noopener noreferrer"
+                                                                    className="flex items-center justify-center gap-2 w-full py-4 bg-teal-700 hover:bg-teal-900 text-white rounded-2xl font-black text-[11px] uppercase tracking-wider transition-all shadow-lg"
+                                                                >
+                                                                    <i data-lucide="file-text" size="16"></i>
+                                                                    {currentArchive.findingAid.label}
+                                                                </a>
+                                                            ) : currentArchive.findingAid ? (
+                                                                <a 
+                                                                    href={currentArchive.findingAid} 
+                                                                    target="_blank" 
+                                                                    rel="noopener noreferrer"
+                                                                    className="flex items-center justify-center gap-2 w-full py-4 bg-teal-700 hover:bg-teal-900 text-white rounded-2xl font-black text-[11px] uppercase tracking-wider transition-all shadow-lg"
+                                                                >
+                                                                    <i data-lucide="file-text" size="16"></i>
+                                                                    Access Finding Aid
+                                                                </a>
+                                                            ) : (
+                                                                <div className="pt-4">
+                                                                    <div className="flex items-center justify-center gap-2 w-full py-4 bg-slate-200 text-slate-500 rounded-2xl font-black text-xs cursor-default">
+                                                                        <i data-lucide="globe" size="18"></i> Metadata Listing Pending
+                                                                    </div>
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </article>
+                                    )}
+                                </div>
+                            </div>
+                        )}
+
+                        {activeSection === 'publications' && (
+                            <div className="max-w-5xl mx-auto px-4 py-20">
+                                <div className="space-y-24">
+                                    <section>
+                                        <h2 className="text-4xl font-black mb-12 border-b-8 border-teal-100 pb-4 flex items-center gap-4 text-slate-900">
+                                            <i data-lucide="book-open" size="32" className="text-teal-600"></i> 
+                                            Scholarly Publications
+                                        </h2>
+                                        <div className="grid gap-6">
+                                            {scholarlyPublications.map((pub, i) => (
+                                                <div key={i} className="group p-8 border-2 border-slate-50 rounded-3xl hover:border-teal-500 hover:bg-teal-50/30 transition-all">
+                                                    <div className="space-y-3">
+                                                        <h4 className="text-xl font-black text-slate-900 leading-tight">
+                                                            {pub.link ? (
+                                                                <a href={pub.link} target="_blank" rel="noopener noreferrer" className="hover:text-teal-700 underline decoration-teal-100 underline-offset-4 decoration-4">
+                                                                    {pub.title}
+                                                                </a>
+                                                            ) : pub.title}
+                                                        </h4>
+                                                        <p className="text-slate-600 font-bold tracking-tight text-sm">
+                                                            {pub.author} ({pub.year}) — <span className="text-teal-700 italic">{pub.journal}</span>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </section>
+
+                                    <section>
+                                        <h2 className="text-4xl font-black mb-12 border-b-8 border-slate-100 pb-4 flex items-center gap-4 text-slate-900">
+                                            <i data-lucide="newspaper" size="32" className="text-slate-400"></i>
+                                            Press and Online Articles
+                                        </h2>
+                                        <div className="grid gap-4">
+                                            {pressArticles.map((article, i) => (
+                                                <div key={i} className="p-6 bg-slate-50 border border-slate-100 rounded-2xl hover:bg-white hover:shadow-xl transition-all group">
+                                                    <a href={article.link} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-4 font-bold text-slate-700 group-hover:text-teal-800 transition-colors">
+                                                        <span>{article.title}</span>
+                                                        <i data-lucide="external-link" size="16" className="shrink-0 opacity-40 group-hover:opacity-100"></i>
+                                                    </a>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeSection === 'events' && (
+                            <div className="max-w-4xl mx-auto px-4 py-20">
+                                <h2 className="text-4xl font-black mb-12 border-b-8 border-teal-100 pb-4 text-slate-900">Conferences & Symposia</h2>
+                                <div className="space-y-8">
+                                    {events.map((event, i) => (
+                                        <div key={i} className="flex flex-col md:flex-row md:items-center justify-between p-10 bg-slate-50 rounded-[40px] border border-slate-100 hover:border-teal-300 transition-colors">
+                                            <div className="space-y-4">
+                                                <h4 className="text-2xl font-black text-slate-900 leading-tight">{event.title}</h4>
+                                                <div className="flex flex-wrap gap-6 text-sm font-bold text-slate-500 uppercase tracking-wider">
+                                                    <span className="flex items-center gap-2"><i data-lucide="calendar" size="18" className="text-teal-600"></i> {event.date}</span>
+                                                    <span className="flex items-center gap-2"><i data-lucide="map-pin" size="18" className="text-teal-600"></i> {event.location}</span>
+                                                </div>
+                                                <div className="flex gap-4">
+                                                    {event.link && (
+                                                        <a href={event.link} className="text-xs font-black uppercase tracking-widest text-teal-700 flex items-center gap-1 hover:underline">
+                                                            View Details <i data-lucide="arrow-right" size="12"></i>
+                                                        </a>
+                                                    )}
+                                                    {event.video && (
+                                                        <span className="text-xs font-black uppercase tracking-widest text-blue-700 flex items-center gap-1">
+                                                            <i data-lucide="clapperboard" size="12"></i> Video Available
+                                                        </span>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {activeSection === 'about' && (
+                            <div className="max-w-4xl mx-auto px-4 py-20">
+                                <h2 className="text-4xl font-black mb-16 text-center text-slate-900">Project Team</h2>
+                                <div className="grid md:grid-cols-2 gap-12">
+                                    <div className="space-y-8">
+                                        <div className="p-8 bg-teal-50 rounded-[40px]">
+                                            <h3 className="text-teal-900 font-black uppercase text-xs tracking-[0.2em] mb-6">Core Leadership</h3>
+                                            <div className="space-y-6">
+                                                <div>
+                                                    <p className="text-[10px] text-teal-600 font-black uppercase mb-1">Principal Investigators</p>
+                                                    <p className="text-lg font-black text-slate-900 leading-tight">Prof. Yfaat Weiss & Prof. Benjamin Pollock</p>
+                                                </div>
+                                                <div className="pt-4 border-t border-teal-100">
+                                                    <p className="text-[10px] text-teal-600 font-black uppercase mb-3">Project Coordinators</p>
+                                                    <div className="space-y-3">
+                                                        <div className="flex items-center gap-3">
+                                                            <div className="w-1.5 h-1.5 bg-teal-600 rounded-full"></div>
+                                                            <p className="text-base font-bold text-slate-900">Dr. Caroline Jessen</p>
+                                                        </div>
+                                                        <div className="flex items-center gap-3">
+                                                            <div className="w-1.5 h-1.5 bg-teal-600 rounded-full"></div>
+                                                            <p className="text-base font-bold text-slate-900">Dr. Lina Barouch</p>
+                                                        </div>
+                                                        <div className="flex items-center gap-3">
+                                                            <div className="w-1.5 h-1.5 bg-teal-600 rounded-full"></div>
+                                                            <p className="text-base font-bold text-slate-900">Dr. Amit Levy</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="p-8 border-2 border-slate-100 rounded-[40px] flex flex-col justify-start">
+                                        <h3 className="text-slate-400 font-black uppercase text-xs tracking-[0.2em] mb-6">Institutional Cooperation</h3>
+                                        <div className="space-y-6 font-bold text-slate-700">
+                                            <a href="https://www.dla-marbach.de/en/" target="_blank" rel="noopener noreferrer" className="block text-lg hover:text-teal-700 transition-colors border-b border-slate-50 pb-2 flex items-center justify-between group">
+                                                <span>Deutsches Literaturarchiv Marbach</span>
+                                                <i data-lucide="external-link" size="16" className="opacity-0 group-hover:opacity-100"></i>
+                                            </a>
+                                            <a href="https://www.dubnow.de/en/" target="_blank" rel="noopener noreferrer" className="block text-lg hover:text-teal-700 transition-colors border-b border-slate-50 pb-2 leading-snug flex items-center justify-between group">
+                                                <span>The Leibniz Institute for Jewish History and Culture – Simon Dubnow</span>
+                                                <i data-lucide="external-link" size="16" className="opacity-0 group-hover:opacity-100"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="mt-16 p-12 bg-slate-900 text-white rounded-[50px] shadow-2xl relative overflow-hidden">
+                                    <div className="relative z-10">
+                                        <h3 className="text-3xl font-black mb-8 border-b border-slate-800 pb-4">Advisory Committee</h3>
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-6 text-slate-300 font-bold">
+                                            <p className="hover:text-teal-400 transition-colors cursor-default">Dr. Stefan Litt (National Library of Israel)</p>
+                                            <p className="hover:text-teal-400 transition-colors cursor-default">Dr. Yaacov Lozowick (Israel State Archives)</p>
+                                            <p className="hover:text-teal-400 transition-colors cursor-default">Prof. Guy Miron (Schechter Institute Jerusalem)</p>
+                                            <p className="hover:text-teal-400 transition-colors cursor-default">Dr. Anja Siegemund (Leo Baeck Institute Jerusalem)</p>
+                                        </div>
+                                        <div className="mt-12 pt-8 border-t border-slate-800 text-[10px] uppercase tracking-widest font-black text-slate-500">
+                                            This project was funded by the German Federal Foreign Office
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </main>
+
+                    <footer className="bg-slate-50 border-t py-16 px-4">
+                        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+                            <div className="space-y-6">
+                                <h3 className="font-black text-teal-900 uppercase tracking-widest text-xs">Franz Rosenzweig Minerva Research Center</h3>
+                                <p className="text-slate-500 font-medium leading-relaxed">
+                                    Dedicated to German-Jewish literature and cultural history. Part of the Hebrew University of Jerusalem.
+                                </p>
+                                <div className="flex gap-4">
+                                    <a href="https://www.facebook.com/FRMRC.HUJI" target="_blank" rel="noopener noreferrer" className="p-3 bg-teal-800 text-white rounded-full hover:bg-teal-700 transition-colors"><i data-lucide="facebook" size="20"></i></a>
+                                    <a href="mailto:rosenzweig@mail.huji.ac.il" className="p-3 bg-teal-800 text-white rounded-full hover:bg-teal-700 transition-colors"><i data-lucide="mail" size="20"></i></a>
+                                </div>
+                            </div>
+                            
+                            <div className="space-y-6">
+                                <h3 className="font-black text-slate-400 uppercase tracking-widest text-xs">Mailing Address</h3>
+                                <div className="text-sm font-bold text-slate-600 space-y-2 leading-relaxed">
+                                    <p>Rabin Building, 3rd floor, Room 3204</p>
+                                    <p>Mount Scopus Campus</p>
+                                    <p>The Hebrew University of Jerusalem</p>
+                                    <p>Jerusalem 9190501, Israel</p>
+                                </div>
+                            </div>
+
+                            <div className="space-y-6">
+                                <h3 className="font-black text-slate-400 uppercase tracking-widest text-xs">Direct Contact</h3>
+                                <div className="flex flex-col gap-3 font-black text-teal-800">
+                                    <a href="tel:+972-2-5881909" className="flex items-center gap-2 hover:translate-x-1 transition-transform">
+                                        <i data-lucide="phone" size="18"></i> +972-2-5881909
+                                    </a>
+                                    <a href="mailto:rosenzweig@mail.huji.ac.il" className="flex items-center gap-2 hover:translate-x-1 transition-transform">
+                                        <i data-lucide="mail" size="18"></i> rosenzweig@mail.huji.ac.il
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="max-w-7xl mx-auto mt-16 pt-8 border-t flex flex-col sm:flex-row justify-between text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                            <span>© 2024 The Hebrew University of Jerusalem. All Rights Reserved.</span>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
